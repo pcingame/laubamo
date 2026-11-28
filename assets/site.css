@@ -38,7 +38,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 img { max-width: 100%; }
 
 /* Ngôn ngữ */
-html[data-lang="vi"] .en, html[data-lang="en"] .vi { display: none !important; }
+html[data-lang="vi"] .en, html[data-lang="vi"] .zh,
+html[data-lang="en"] .vi, html[data-lang="en"] .zh,
+html[data-lang="zh"] .vi, html[data-lang="zh"] .zh ~ .en { display: none !important; }
+/* 中文: chỗ nào chưa có bản Trung (vd. Chính sách quyền riêng tư) thì hiện bản Anh. */
 
 /* Thanh trên cùng */
 .bar {
@@ -59,7 +62,7 @@ html[data-lang="vi"] .en, html[data-lang="en"] .vi { display: none !important; }
   background: var(--paper); color: var(--cocoa); cursor: pointer; font-size: 15px; font-weight: 800;
 }
 .lang span { padding: 2px 10px; border-radius: 99px; transition: background .25s; }
-html[data-lang="vi"] .lang [data-l="vi"], html[data-lang="en"] .lang [data-l="en"] { background: var(--butter); }
+html[data-lang="vi"] .lang [data-l="vi"], html[data-lang="en"] .lang [data-l="en"], html[data-lang="zh"] .lang [data-l="zh"] { background: var(--butter); }
 @media (max-width: 560px) {
   .bar nav a:not(:last-child) { display: none; }
   .brand span { font-size: 19px; }
