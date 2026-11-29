@@ -38,10 +38,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 img { max-width: 100%; }
 
 /* Ngôn ngữ */
-html[data-lang="vi"] .en, html[data-lang="vi"] .zh,
-html[data-lang="en"] .vi, html[data-lang="en"] .zh,
-html[data-lang="zh"] .vi, html[data-lang="zh"] .zh ~ .en { display: none !important; }
-/* 中文: chỗ nào chưa có bản Trung (vd. Chính sách quyền riêng tư) thì hiện bản Anh. */
+html[data-lang="vi"] .en, html[data-lang="vi"] .zh, html[data-lang="vi"] .ja, html[data-lang="vi"] .ko,
+html[data-lang="en"] .vi, html[data-lang="en"] .zh, html[data-lang="en"] .ja, html[data-lang="en"] .ko,
+html[data-lang="zh"] .vi, html[data-lang="zh"] .ja, html[data-lang="zh"] .ko, html[data-lang="zh"] .zh ~ .en,
+html[data-lang="ja"] .vi, html[data-lang="ja"] .zh, html[data-lang="ja"] .ko, html[data-lang="ja"] .ja ~ .en,
+html[data-lang="ko"] .vi, html[data-lang="ko"] .zh, html[data-lang="ko"] .ja, html[data-lang="ko"] .ko ~ .en { display: none !important; }
+/* 中文, 日本語, 한국어: chỗ nào chưa có bản dịch (vd. Chính sách quyền riêng tư) thì hiện bản Anh. */
 
 /* Thanh trên cùng */
 .bar {
@@ -62,9 +64,13 @@ html[data-lang="zh"] .vi, html[data-lang="zh"] .zh ~ .en { display: none !import
   background: var(--paper); color: var(--cocoa); cursor: pointer; font-size: 15px; font-weight: 800;
 }
 .lang span { padding: 2px 10px; border-radius: 99px; transition: background .25s; }
-html[data-lang="vi"] .lang [data-l="vi"], html[data-lang="en"] .lang [data-l="en"], html[data-lang="zh"] .lang [data-l="zh"] { background: var(--butter); }
+html[data-lang="vi"] .lang [data-l="vi"], html[data-lang="en"] .lang [data-l="en"], html[data-lang="zh"] .lang [data-l="zh"], html[data-lang="ja"] .lang [data-l="ja"], html[data-lang="ko"] .lang [data-l="ko"] { background: var(--butter); }
 @media (max-width: 560px) {
   .bar nav a:not(:last-child) { display: none; }
+  /* Năm nhãn không vừa thanh hẹp: chỉ hiện ngôn ngữ đang chọn, bấm để đổi. */
+  .lang span { display: none; }
+  html[data-lang="vi"] .lang [data-l="vi"], html[data-lang="en"] .lang [data-l="en"], html[data-lang="zh"] .lang [data-l="zh"],
+  html[data-lang="ja"] .lang [data-l="ja"], html[data-lang="ko"] .lang [data-l="ko"] { display: block; }
   .brand span { font-size: 19px; }
 }
 

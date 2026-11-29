@@ -19,9 +19,9 @@
     (function () {
       var l;
       try { l = localStorage.getItem('lang'); } catch (e) {}
-      if (l !== 'vi' && l !== 'en' && l !== 'zh') {
+      if (['vi', 'en', 'zh', 'ja', 'ko'].indexOf(l) < 0) {
         var n = (navigator.language || '').toLowerCase();
-        l = n.indexOf('vi') === 0 ? 'vi' : n.indexOf('zh') === 0 ? 'zh' : 'en';
+        l = n.indexOf('vi') === 0 ? 'vi' : n.indexOf('zh') === 0 ? 'zh' : n.indexOf('ja') === 0 ? 'ja' : n.indexOf('ko') === 0 ? 'ko' : 'en';
       }
       document.documentElement.setAttribute('data-lang', l);
       document.documentElement.lang = l === 'zh' ? 'zh-Hans' : l;
@@ -36,14 +36,14 @@
       <span>Lẩu Bà Mơ</span>
     </a>
     <nav>
-      <a href="./#tinh-nang"><span class="vi">Tính năng</span><span class="zh">功能</span><span class="en">Features</span></a>
-      <a href="./#anh"><span class="vi">Ảnh</span><span class="zh">截图</span><span class="en">Screens</span></a>
-      <a href="how-to-play.html"><span class="vi">Cách chơi</span><span class="zh">玩法</span><span class="en">How to play</span></a>
+      <a href="./#tinh-nang"><span class="vi">Tính năng</span><span class="zh">功能</span><span class="ja">特徴</span><span class="ko">기능</span><span class="en">Features</span></a>
+      <a href="./#anh"><span class="vi">Ảnh</span><span class="zh">截图</span><span class="ja">スクリーンショット</span><span class="ko">사진</span><span class="en">Screens</span></a>
+      <a href="how-to-play.html"><span class="vi">Cách chơi</span><span class="zh">玩法</span><span class="ja">遊び方</span><span class="ko">플레이 방법</span><span class="en">How to play</span></a>
       <a href="android.html">Android</a>
-      <a href="support.html"><span class="vi">Hỗ trợ</span><span class="zh">支持</span><span class="en">Support</span></a>
+      <a href="support.html"><span class="vi">Hỗ trợ</span><span class="zh">支持</span><span class="ja">サポート</span><span class="ko">지원</span><span class="en">Support</span></a>
     </nav>
     <button class="lang" type="button" aria-label="Đổi ngôn ngữ / Switch language">
-      <span data-l="vi">VI</span><span data-l="en">EN</span><span data-l="zh">中文</span>
+      <span data-l="vi">VI</span><span data-l="en">EN</span><span data-l="zh">中文</span><span data-l="ja">日本語</span><span data-l="ko">한국어</span>
     </button>
   </header>
 
@@ -54,21 +54,21 @@
   <footer class="foot">
     <div class="cat" aria-hidden="true"><i></i></div>
     <p>
-      <a href="./"><span class="vi">Trang chủ</span><span class="zh">首页</span><span class="en">Home</span></a> ·
-      <a href="how-to-play.html"><span class="vi">Cách chơi</span><span class="zh">玩法</span><span class="en">How to play</span></a> ·
-      <a href="android.html"><span class="vi">Tải cho Android</span><span class="zh">Android 下载</span><span class="en">Android download</span></a> ·
-      <a href="support.html"><span class="vi">Hỗ trợ</span><span class="zh">支持</span><span class="en">Support</span></a> ·
-      <a href="privacy.html"><span class="vi">Quyền riêng tư</span><span class="zh">隐私</span><span class="en">Privacy</span></a> ·
+      <a href="./"><span class="vi">Trang chủ</span><span class="zh">首页</span><span class="ja">ホーム</span><span class="ko">홈</span><span class="en">Home</span></a> ·
+      <a href="how-to-play.html"><span class="vi">Cách chơi</span><span class="zh">玩法</span><span class="ja">遊び方</span><span class="ko">플레이 방법</span><span class="en">How to play</span></a> ·
+      <a href="android.html"><span class="vi">Tải cho Android</span><span class="zh">Android 下载</span><span class="ja">Android版をダウンロード</span><span class="ko">Android용 다운로드</span><span class="en">Android download</span></a> ·
+      <a href="support.html"><span class="vi">Hỗ trợ</span><span class="zh">支持</span><span class="ja">サポート</span><span class="ko">지원</span><span class="en">Support</span></a> ·
+      <a href="privacy.html"><span class="vi">Quyền riêng tư</span><span class="zh">隐私</span><span class="ja">プライバシー</span><span class="ko">개인정보</span><span class="en">Privacy</span></a> ·
       <a href="mailto:phuongtdoan2008@gmail.com">phuongtdoan2008@gmail.com</a>
     </p>
-    <p class="small">© 2026 Doan Thanh Phuong · <span class="vi">Làm ở Hà Nội, với nhiều nước dùng.</span><span class="zh">在河内做的，汤底管够。</span><span class="en">Made in Hanoi, with plenty of broth.</span></p>
+    <p class="small">© 2026 Doan Thanh Phuong · <span class="vi">Làm ở Hà Nội, với nhiều nước dùng.</span><span class="zh">在河内做的，汤底管够。</span><span class="ja">ハノイで、たっぷりのだしと一緒に作りました。</span><span class="ko">하노이에서, 여러 가지 육수와 함께 만들었어요.</span><span class="en">Made in Hanoi, with plenty of broth.</span></p>
   </footer>
 
   <script>
     (function () {
       var root = document.documentElement;
       document.querySelector('.lang').addEventListener('click', function () {
-        var next = { vi: 'en', en: 'zh', zh: 'vi' };
+        var next = { vi: 'en', en: 'zh', zh: 'ja', ja: 'ko', ko: 'vi' };
         var l = next[root.getAttribute('data-lang')] || 'vi';
         root.setAttribute('data-lang', l);
         root.lang = l === 'zh' ? 'zh-Hans' : l;
