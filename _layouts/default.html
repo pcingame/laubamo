@@ -88,5 +88,19 @@
       items.forEach(function (el) { io.observe(el); });
     })();
   </script>
+  <script>
+    // Link App Store gắn chiến dịch để App Analytics biết lượt tải đến từ đâu: ?ref=share_week ... (link chia sẻ trong app),
+    // không có thì theo trang (site_home, site_ban, site_android).
+    (function () {
+      var clean = function (v) { v = String(v || '').toLowerCase(); return /^[a-z0-9_]{1,40}$/.test(v) ? v : ''; };
+      var ref = clean(new URLSearchParams(location.search).get('ref'));
+      var last = (location.pathname.split('/').filter(Boolean).pop() || '').replace(/\.html$/, '');
+      var page = clean(last === 'laubamo' ? 'home' : last) || 'home';
+      var ct = ref || 'site_' + page;
+      document.querySelectorAll('a[href^="https://apps.apple.com/app/id6829775156"]').forEach(function (a) {
+        a.href = 'https://apps.apple.com/app/apple-store/id6829775156?pt=128764246&ct=' + ct + '&mt=8';
+      });
+    })();
+  </script>
 </body>
 </html>

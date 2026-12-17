@@ -13,6 +13,11 @@ description: Lời mời ghé quán trong Lẩu Bà Mơ. An invite to visit a fr
     <span class="vi">Mở trong game</span><span class="zh">在游戏中打开</span><span class="ja">ゲームで開く</span><span class="ko">게임에서 열기</span><span class="en">Open in the game</span>
   </a>
   <p>
+    <button class="btn butter" id="copy" type="button" hidden>
+      <span class="vi">Chép mã</span><span class="zh">复制代码</span><span class="ja">コードをコピー</span><span class="ko">코드 복사</span><span class="en">Copy code</span>
+    </button>
+  </p>
+  <p>
     <span class="vi">Không mở được? Vào game › Quán bạn bè, nhập mã ở trên.</span>
     <span class="zh">没能打开？在游戏里进入好友页面，输入上面的代码。</span><span class="ja">開けませんか？ ゲーム › 友だちのお店 を開き、上のコードを入力してください。</span><span class="ko">열리지 않나요? 게임 › 친구 가게로 들어가 위의 코드를 입력하세요.</span><span class="en">Didn't open? In the game, go to Friends and enter the code above.</span>
   </p>
@@ -28,6 +33,14 @@ description: Lời mời ghé quán trong Lẩu Bà Mơ. An invite to visit a fr
   if (/^[A-Z0-9]{6}$/.test(c)) {
     document.getElementById('code').textContent = c;
     document.getElementById('open').href = 'laubamo://open/ban/' + c;
+    // Chưa có game: chép mã, cài xong vào Quán bạn bè bấm nút Dán.
+    var copy = document.getElementById('copy');
+    if (navigator.clipboard) {
+      copy.hidden = false;
+      copy.onclick = function () {
+        navigator.clipboard.writeText(c).then(function () { copy.style.opacity = .6; });
+      };
+    }
   } else {
     document.getElementById('open').hidden = true;
   }

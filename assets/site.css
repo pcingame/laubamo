@@ -86,6 +86,7 @@ html[data-lang="vi"] .lang [data-l="vi"], html[data-lang="en"] .lang [data-l="en
 .btn.mint { background: var(--mint); }
 .btn.peach { background: var(--peach); }
 .btn.butter { background: var(--butter); }
+.btn.sky { background: var(--sky); }
 
 /* Bố cục chung */
 .wrap { width: min(1080px, 100% - 32px); margin: 0 auto; }
